@@ -27,6 +27,59 @@
       opacity: 0;
       transition: opacity 450ms cubic-bezier(0.4, 0, 1, 1);
     }
+
+    /* Pill CTA with reddish gradient glow shadow on hover */
+    .btn-continue {
+      position: relative;
+      border-radius: 9999px !important;
+      isolation: isolate;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, color 220ms ease, box-shadow 280ms ease;
+    }
+    .btn-continue::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 9999px;
+      background: linear-gradient(120deg, #ff2e63 0%, #e11d48 40%, #c0264a 70%, #fb7185 100%);
+      filter: blur(18px);
+      opacity: 0;
+      z-index: -1;
+      transform: translateY(6px) scale(0.95);
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-continue:hover {
+      transform: translateY(-2px) scale(1.025);
+      background-color: #26181f;
+      color: #fff5f7;
+      box-shadow: 0 12px 32px -8px rgba(225, 29, 72, 0.55);
+    }
+    .btn-continue:hover::before {
+      opacity: 0.9;
+      transform: translateY(8px) scale(1.04);
+    }
+
+    /* Editorial dark-glass game HUD */
+    .game-hud {
+      background: rgba(24, 21, 32, 0.68);
+      border: 1px solid rgba(210, 187, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .game-hud-divider {
+      width: 1px;
+      height: 20px;
+      background: linear-gradient(180deg, transparent, rgba(210, 187, 255, 0.28), transparent);
+    }
+    .game-score-pill {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(225, 29, 72, 0.16));
+      border: 1px solid rgba(210, 187, 255, 0.26);
+      color: #f3e8ff;
+    }
+    @media (max-width: 639px) {
+      .game-hud-divider { display: none; }
+    }
   </style>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary-container selection:text-dark-on-secondary-container">
@@ -67,7 +120,7 @@
           data-component-id="button-primary"
           data-component-type="button"
           data-component-variant="primary"
-          class="btn-continue inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-DEFAULT bg-dark-primary text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-secondary cursor-pointer"
+          class="btn-continue inline-flex items-center justify-center gap-gutter-sm px-10 py-4 rounded-full bg-dark-primary text-dark-on-primary font-body text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-secondary cursor-pointer"
         >
           <span data-design-text-token="label-lg">Continuar al Perfil</span>
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
@@ -76,14 +129,18 @@
     </main>
 
     <!-- Bottom Interactive Hint & Live Score -->
-    <footer class="relative z-10 pointer-events-none w-full max-w-[1320px] mx-auto px-gutter-md md:px-page-margin pb-gutter-lg pt-gutter-md border-t border-dark-outline-variant">
-      <div class="game-hint flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-low border border-dark-outline-variant font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">
-          🎨 Toca o desliza sobre la pantalla para atrapar arte
+    <footer class="relative z-10 pointer-events-none w-full max-w-[1320px] mx-auto px-gutter-md md:px-page-margin pb-gutter-lg pt-gutter-sm flex justify-center">
+      <div class="game-hint game-hud inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-4 px-5 py-2.5 rounded-full">
+        <span class="inline-flex items-center gap-2.5 font-label text-[11px] sm:text-[12px] tracking-[0.14em] uppercase text-dark-on-surface-variant">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center bg-dark-secondary-container/60 border border-dark-secondary/30 text-dark-secondary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">touch_app</span>
+          </span>
+          Toca o desliza para atrapar arte
         </span>
+        <span class="game-hud-divider" aria-hidden="true"></span>
         <span
           id="score-display"
-          class="score-tag inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant font-label text-label-md tabular-nums"
+          class="score-tag game-score-pill inline-flex items-center px-3.5 py-1 rounded-full font-label text-[12px] tracking-[0.08em] uppercase tabular-nums"
           data-design-text-token="label-md"
         >
           Puntos: 0
